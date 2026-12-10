@@ -1,0 +1,27 @@
+
+// add by hyangde for nu1668
+&pm8550b_gpios {
+        wl_tx_on_gpio4 {
+                wl_tx_on_gpio4_default: wl_tx_on_gpio4_default {
+                        pins = "gpio4";
+			function = "normal";
+			input-disalbe;
+                        output-low;
+			power-source = <0>;
+                };
+        };
+};
+
+&qupv3_se8_i2c {
+	status = "ok";
+        // add by hyangde for nu1668 wls charge on 231204
+        nu1668_charger: nu1668-charger@41 {
+                compatible = "nuvolta,nu1668-charger";
+                reg = <0x41>;
+                rx,irq_gpio = <&tlmm 140 IRQ_TYPE_EDGE_FALLING>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&wl_tx_on_gpio4_default>;
+                WL_TXON-gpio = <&pm8550b_gpios 4 GPIO_ACTIVE_LOW>;
+		WL_DET-gpio  = <&tlmm 141 0x00>;
+        };
+};
